@@ -1,0 +1,102 @@
+# KGSpin
+
+KGSpin turns documents into knowledge graphs from a declared schema. Its engine, kgspin-core, is a knowledge-graph
+extraction engine for Python, deterministic by default: you give it a document, a compiled bundle (the schema of your
+domain) and a flow (an ordered list of extraction steps), and it returns the entities and relationships it admitted, plus a ledger that records every decision it
+made and the evidence behind it.
+
+**One schema, two ways to run it.** Six of the eight shipped flows (`fan_out_*`, `discovery_*`) are deterministic:
+local models and bundle evidence only, no API key, and the same document, flow, bundle, genre (the declaration for a
+kind of document, such as a news article or an SEC filing) and engine commit give the same graph again. The two `agentic_*` flows give the same schema to an LLM of your choice; they need an API key
+and vary from run to run. Use the deterministic flows where you need to know exactly what changed, and an agentic
+flow where you can accept a different graph each run. The demo runs both on the same passages so you can compare.
+
+Status: alpha. The API and the bundle format can still change between tagged commits.
+
+## Start here
+
+The demo in [kgspin-examples](https://github.com/kgspin/kgspin-examples) builds a knowledge graph from eight
+Wikipedia passages, with no LLM, on CPU. You need git, [uv](https://docs.astral.sh/uv/) and Python 3.11 or newer.
+The demo is developed and run on macOS; the test suites also run on Linux; Windows is untested.
+
+**Fastest way:** paste `extract-demo/PROMPT.md` into a coding agent. It sets everything up, runs two passages through
+both pipelines twice, joins them on the entity they share, and fills a one-page dashboard. The default eight-passage
+run, by hand:
+
+```bash
+git clone https://github.com/kgspin/kgspin-core.git
+git clone https://github.com/kgspin/kgspin-errors.git
+git clone https://github.com/kgspin/kgspin-interface.git
+git clone https://github.com/kgspin/kgspin-blueprint.git
+git clone https://github.com/kgspin/kgspin-loom.git
+git clone https://github.com/kgspin/kgspin-examples.git
+cd kgspin-core && uv sync && cd ..
+cd kgspin-examples/extract-demo
+../../kgspin-core/.venv/bin/python demo.py extract --allow-model-download   # 1. build graph.json (first run downloads models)
+../../kgspin-core/.venv/bin/python demo.py compare graph.saved.json graph.json   # 2. the shipped graph vs yours: IDENTICAL
+../../kgspin-core/.venv/bin/python demo.py score                            # 3. precision / recall / F1 (in-sample)
+../../kgspin-core/.venv/bin/python demo.py show-edge 8e19dba7cb             # 4. one edge, its sentence, the span marked
+```
+
+What you will see:
+
+- `extract` runs the `discovery_deep` and `fan_out_deep` flows in parallel and writes one graph, `graph.json`, with
+  its sha256. Downloading the models (about 3.2 GB) takes extra time on the first run; after that a run takes
+  around a minute on an Apple M4 Pro, CPU only. The two runner processes use about 6.5 to 7 GB together.
+- `compare` prints `IDENTICAL: same passages, entities and edges` when your graph matches the saved one.
+- `score` prints precision, recall and F1, each labelled in-sample (training data). The passages come from the
+  training split of 2WikiMultihopQA, so these numbers show how the demo works; they are not a benchmark result.
+- `show-edge` prints one edge with the sentence it was read from and the span marked.
+
+`--allow-model-download` fetches third-party model weights from their publishers on the first run. See "Models" in
+the [kgspin-core](https://github.com/kgspin/kgspin-core) README.
+
+**Then try it on your own documents.** The demo's `docs/` folder shows how to:
+- run it on documents you supply, worked end to end on one public 10-K filing;
+- score a graph against an answer key, with a sample key for eight public 10-K filings;
+- run an agentic flow on the same passages with your own LLM key, and see that two runs differ;
+- change one value in a bundle and see exactly which edges change.
+
+## The repositories
+
+| Repository | What it is | Open it if you want to |
+|---|---|---|
+| [kgspin-core](https://github.com/kgspin/kgspin-core) | The extraction engine. It holds no domain content; every domain word comes from the bundle. | run extraction on your own text |
+| [kgspin-blueprint](https://github.com/kgspin/kgspin-blueprint) | The bundle schema with its field documentation, the language packs (word lists a bundle includes rather than writes), genres, pipelines and flows, the compiler, and example bundles (2WikiMultiHopQA and finance 10-K). | read, write or check a bundle |
+| [kgspin-loom](https://github.com/kgspin/kgspin-loom) | Joins per-document knowledge graphs into one graph by the canonical entities they share. No LLM in the join. | combine graphs across documents |
+| [kgspin-interface](https://github.com/kgspin/kgspin-interface) | The contract repo: every type, protocol and version constant that crosses a repo boundary. | write a plugin or import `kgspin_interface` |
+| [kgspin-errors](https://github.com/kgspin/kgspin-errors) | Typed exception classes shared by the kgspin packages. | catch a specific kgspin failure |
+| [kgspin-examples](https://github.com/kgspin/kgspin-examples) | Runnable examples. It holds one demo, `extract-demo/`: deterministic by default, an agentic flow on request, a sample answer key and docs for your own documents. | try KGSpin first |
+| [kgspin-benchmark-results](https://github.com/kgspin/kgspin-benchmark-results) | Results of the kgspin benchmarks: method, the bundles used, the feature variants, the numbers, and how to read them. | check the measurements |
+
+A bundle is a file intended to be driven by agentic workflows that you build for your own corpus. It is plain YAML, so
+a change is reviewed like any other change. A linter checks a bundle against the schema,
+and the compiler runs its own checks and refuses a bundle it cannot compile, naming the field. The engine loads the
+compiled form, `bundle.json`; the same YAML and packs always compile to the same bytes.
+
+None of these packages is on PyPI. Each README says how to install from source.
+
+## Results
+
+The benchmark method, the bundles used, the result tables and how to read them are in
+[kgspin-benchmark-results](https://github.com/kgspin/kgspin-benchmark-results). Its code and text are Apache-2.0;
+the published graph in `2wiki-llm-under-schema/graph/` is CC BY-SA 4.0.
+
+## Contributing
+
+Bug reports, documentation fixes and pull requests are welcome. Each code repository has a `CONTRIBUTING.md`; for example,
+[kgspin-core's](https://github.com/kgspin/kgspin-core/blob/main/CONTRIBUTING.md). Every commit must be signed off
+under the Developer Certificate of Origin (`git commit -s`); there is no contributor licence agreement. Open an issue
+in the repository the change belongs to.
+
+## Security
+
+Please do not open a public issue for a suspected vulnerability. Report it privately to security@kgspin.pro, and see
+the `SECURITY.md` in the affected repository.
+
+## Licence and contact
+
+Copyright 2026 Pireno, LLC. Licensed under the Apache License, Version 2.0; see `LICENSE` and `NOTICE` in each
+repository. Model weights are not part of the distribution and are under their own licences.
+
+General questions: info@kgspin.pro. Security reports: security@kgspin.pro.
