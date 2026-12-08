@@ -67,7 +67,7 @@ the [kgspin-core](https://github.com/kgspin/kgspin-core) README.
 | [kgspin-interface](https://github.com/kgspin/kgspin-interface) | The contract repo: every type, protocol and version constant that crosses a repo boundary. | write a plugin or import `kgspin_interface` |
 | [kgspin-errors](https://github.com/kgspin/kgspin-errors) | Typed exception classes shared by the kgspin packages. | catch a specific kgspin failure |
 | [kgspin-examples](https://github.com/kgspin/kgspin-examples) | Runnable examples. It holds one demo, `extract-demo/`: deterministic by default, an agentic flow on request, a sample answer key and docs for your own documents. | try KGSpin first |
-| [kgspin-benchmark-results](https://github.com/kgspin/kgspin-benchmark-results) | Results of the kgspin benchmarks: method, the bundles used, the feature variants, the numbers, and how to read them. | check the measurements |
+| [kgspin-benchmark-results](https://github.com/kgspin/kgspin-benchmark-results) | Results of the KGSpin benchmarks: the method, the numbers and how to read them, the scripts to rebuild them, and one published graph. | check the measurements |
 
 A bundle is a file intended to be driven by agentic workflows that you build for your own corpus. It is plain YAML, so
 a change is reviewed like any other change. A linter checks a bundle against the schema,
@@ -78,7 +78,7 @@ None of these packages is on PyPI. Each README says how to install from source.
 
 ## Results
 
-The benchmark method, the bundles used, the result tables and how to read them are in
+The benchmark method, the result tables, how to read them and the scripts to rebuild them are in
 [kgspin-benchmark-results](https://github.com/kgspin/kgspin-benchmark-results). Its code and text are Apache-2.0;
 the published graph in `2wiki-llm-under-schema/graph/` is CC BY-SA 4.0.
 
