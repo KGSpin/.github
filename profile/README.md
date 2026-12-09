@@ -82,6 +82,33 @@ The benchmark method, the result tables, how to read them and the scripts to reb
 [kgspin-benchmark-results](https://github.com/kgspin/kgspin-benchmark-results). Its code and text are Apache-2.0;
 the published graph in `2wiki-llm-under-schema/graph/` is CC BY-SA 4.0.
 
+## Where this is going
+
+Priorities, not commitments. No dates.
+
+### What we're building
+
+1. **One name, one type per document.** Today the same name can be typed two ways in one document.
+2. **Better entity models per domain,** so KGSpin deterministic misses and mistypes fewer names.
+3. **Long documents, faster and cheaper.** Extract only where the facts are.
+4. **Time on every triple.** "Was", "is", "since", "as of". Today a triple has no temporal qualifier, so a former CEO
+   and a named successor both read as current.
+5. **Hardening for high-security workloads:** local and edge execution for all pipelines, encryption at rest and in
+   transit, and fine-grained access control for people and AI agents.
+
+Later: bundles for new domains.
+
+### Where we want your help
+
+- **Run it on your own documents** and tell us which pipeline fits your job.
+- **Tell us what the bundle contract can't express** for your domain. One schema that any executor can run only
+  becomes a standard if it holds up outside our examples.
+- **Test where determinism is good enough:** audit, regression tests, offline use.
+- **Benchmark where a schema pays with LLMs:** counting, joins, multi-hop questions, agent memory. Long documents
+  first.
+
+Open an issue with what you find. Results from your own documents are the most useful thing you can send.
+
 ## Contributing
 
 Bug reports, documentation fixes and pull requests are welcome. Each code repository has a `CONTRIBUTING.md`; for example,
