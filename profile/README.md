@@ -1,15 +1,20 @@
 # KGSpin
 
-KGSpin turns documents into knowledge graphs from a declared schema. Its engine, kgspin-core, is a knowledge-graph
-extraction engine for Python, deterministic by default: you give it a document, a compiled bundle (the schema of your
-domain) and a flow (an ordered list of extraction steps), and it returns the entities and relationships it admitted, plus a ledger that records every decision it
-made and the evidence behind it.
+KGSpin turns documents into knowledge graphs from a declared schema. It is for knowledge graphs you need to count,
+audit or rebuild: the same document gives the same graph, and every edge traces to its sentence.
+
+Its engine, kgspin-core, is a Python library, deterministic by default. You give it a document, a bundle and a flow;
+it returns the entities and relationships it admitted, plus a ledger.
+- **Bundle:** the schema of your domain, compiled.
+- **Flow:** an ordered list of extraction steps.
+- **Genre:** the declaration for a kind of document, such as a news article or an SEC filing.
+- **Ledger:** the record of every decision the engine made and the evidence behind it.
 
 **One schema, two ways to run it.** Six of the eight shipped flows (`fan_out_*`, `discovery_*`) are deterministic:
-local models and bundle evidence only, no API key, and the same document, flow, bundle, genre (the declaration for a
-kind of document, such as a news article or an SEC filing) and engine commit give the same graph again. The two `agentic_*` flows give the same schema to an LLM of your choice; they need an API key
-and vary from run to run. Use the deterministic flows where you need to know exactly what changed, and an agentic
-flow where you can accept a different graph each run. The demo runs both on the same passages so you can compare.
+local models and bundle evidence only, no API key, and the same document, flow, bundle, genre and engine commit give
+the same graph again. The two `agentic_*` flows give the same schema to an LLM of your choice; they need an API key
+and vary from run to run. Use the deterministic flows where you need to know exactly what changed, and an agentic flow
+where you can accept a different graph each run. The demo runs both on the same passages so you can compare.
 
 Status: alpha. The API and the bundle format can still change between tagged commits.
 
@@ -18,11 +23,11 @@ Status: alpha. The API and the bundle format can still change between tagged com
 The demo in [kgspin-examples](https://github.com/kgspin/kgspin-examples) builds a knowledge graph from eight
 Wikipedia passages, with no LLM, on CPU. You need git, [uv](https://docs.astral.sh/uv/) and Python 3.11 or newer.
 Tested on macOS (Apple silicon). On Linux, the install and quickstart are checked on Ubuntu in CI, and parts of the
-pipeline have run on cloud Linux machines; full end-to-end runs on Linux are untested. Windows is untested. Both
-should work.
+pipeline have run on cloud Linux machines. Linux and Windows should work but are untested end to end.
 
-**Fastest way:** paste `extract-demo/PROMPT.md` into a coding agent. It sets everything up, runs two passages through
-both pipelines twice, joins them on the entity they share, and fills a one-page dashboard. The default eight-passage
+**Fastest way:** paste `extract-demo/PROMPT.md` into a coding agent. It needs an LLM provider key in your environment
+(in our runs its two LLM runs cost about USD 0.005 together). It sets everything up, runs two passages through both
+pipelines twice, joins them on the entity they share, and fills a one-page dashboard. The default eight-passage
 run, by hand:
 
 ```bash
@@ -34,16 +39,18 @@ git clone https://github.com/kgspin/kgspin-loom.git
 git clone https://github.com/kgspin/kgspin-examples.git
 cd kgspin-core && uv sync && cd ..
 cd kgspin-examples/extract-demo
-../../kgspin-core/.venv/bin/python demo.py extract --allow-model-download   # 1. build graph.json (first run downloads models)
-../../kgspin-core/.venv/bin/python demo.py compare graph.saved.json graph.json   # 2. the shipped graph vs yours: IDENTICAL
-../../kgspin-core/.venv/bin/python demo.py score                            # 3. precision / recall / F1 (in-sample)
-../../kgspin-core/.venv/bin/python demo.py show-edge 8e19dba7cb             # 4. one edge, its sentence, the span marked
+PY=$PWD/../../kgspin-core/.venv/bin/python
+BP=$PWD/../../kgspin-blueprint
+$PY demo.py extract --python $PY --blueprint $BP --allow-model-download   # 1. build graph.json (first run downloads models)
+$PY demo.py compare graph.saved.json graph.json                           # 2. the shipped graph vs yours: IDENTICAL
+$PY demo.py score                                                         # 3. precision / recall / F1 (in-sample)
+$PY demo.py show-edge 8e19dba7cb                                          # 4. one edge, its sentence, the span marked
 ```
 
 What you will see:
 
 - `extract` runs the `discovery_deep` and `fan_out_deep` flows in parallel and writes one graph, `graph.json`, with
-  its sha256. Downloading the models (about 3.2 GB) takes extra time on the first run; after that a run takes
+  its sha256. Downloading the models (about 3.4 GB) takes extra time on the first run; after that a run takes
   around a minute on an Apple M4 Pro, CPU only. The two runner processes use about 6.5 to 7 GB together.
 - `compare` prints `IDENTICAL: same passages, entities and edges` when your graph matches the saved one.
 - `score` prints precision, recall and F1, each labelled in-sample (training data). The passages come from the
