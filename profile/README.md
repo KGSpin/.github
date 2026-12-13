@@ -17,7 +17,9 @@ Status: alpha. The API and the bundle format can still change between tagged com
 
 The demo in [kgspin-examples](https://github.com/kgspin/kgspin-examples) builds a knowledge graph from eight
 Wikipedia passages, with no LLM, on CPU. You need git, [uv](https://docs.astral.sh/uv/) and Python 3.11 or newer.
-The demo is developed and run on macOS; the test suites also run on Linux; Windows is untested.
+Tested on macOS (Apple silicon). On Linux, the install and quickstart are checked on Ubuntu in CI, and parts of the
+pipeline have run on cloud Linux machines; full end-to-end runs on Linux are untested. Windows is untested. Both
+should work.
 
 **Fastest way:** paste `extract-demo/PROMPT.md` into a coding agent. It sets everything up, runs two passages through
 both pipelines twice, joins them on the entity they share, and fills a one-page dashboard. The default eight-passage
