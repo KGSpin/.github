@@ -74,7 +74,8 @@ a change is reviewed like any other change. A linter checks a bundle against the
 and the compiler runs its own checks and refuses a bundle it cannot compile, naming the field. The engine loads the
 compiled form, `bundle.json`; the same YAML and packs always compile to the same bytes.
 
-None of these packages is on PyPI. Each README says how to install from source.
+PyPI releases of these packages are being prepared. Until they are published, install from source: each README has a
+section on working from a clone.
 
 ## Results
 
