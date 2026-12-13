@@ -77,6 +77,9 @@ compiled form, `bundle.json`; the same YAML and packs always compile to the same
 PyPI releases of these packages are being prepared. Until they are published, install from source: each README has a
 section on working from a clone.
 
+Once published, install `kgspin` (`pip install kgspin`, or `pip install "kgspin[loom]"` to join graphs): it brings in
+the engine, its shared types and errors, and the bundles. Install a single package only when you need just that part.
+
 ## Results
 
 The benchmark method, the result tables, how to read them and the scripts to rebuild them are in
