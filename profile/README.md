@@ -71,7 +71,7 @@ the [kgspin-core](https://github.com/kgspin/kgspin-core) README.
 | Repository | What it is | Open it if you want to |
 |---|---|---|
 | [kgspin-core](https://github.com/kgspin/kgspin-core) | The extraction engine. It holds no domain content; every domain word comes from the bundle. | run extraction on your own text |
-| [kgspin-blueprint](https://github.com/kgspin/kgspin-blueprint) | The bundle schema with its field documentation, the language packs (word lists a bundle includes rather than writes), genres, pipelines and flows, the compiler, and example bundles (2WikiMultiHopQA and finance 10-K). | read, write or check a bundle |
+| [kgspin-blueprint](https://github.com/kgspin/kgspin-blueprint) | The bundle schema with its field documentation, the language packs (word lists a bundle includes rather than writes), genres, pipelines and flows, the compiler, and example bundles (2WikiMultiHopQA and finance). | read, write or check a bundle |
 | [kgspin-loom](https://github.com/kgspin/kgspin-loom) | Joins per-document knowledge graphs into one graph by the canonical entities they share. No LLM in the join. | combine graphs across documents |
 | [kgspin-interface](https://github.com/kgspin/kgspin-interface) | The contract repo: every type, protocol and version constant that crosses a repo boundary. | write a plugin or import `kgspin_interface` |
 | [kgspin-errors](https://github.com/kgspin/kgspin-errors) | Typed exception classes shared by the kgspin packages. | catch a specific kgspin failure |
