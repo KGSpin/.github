@@ -23,7 +23,19 @@ Status: alpha. The API and the bundle format can still change between tagged com
 The demo in [kgspin-examples](https://github.com/kgspin/kgspin-examples) builds a knowledge graph from eight
 Wikipedia passages, with no LLM, on CPU. You need git, [uv](https://docs.astral.sh/uv/) and Python 3.11 or newer.
 Tested on macOS (Apple silicon). On Linux, the install and quickstart are checked on Ubuntu in CI, and parts of the
-pipeline have run on cloud Linux machines. Linux and Windows should work but are untested end to end.
+pipeline have run on cloud Linux machines. Linux should work but is untested end to end. Windows is not supported yet.
+
+**Two commands, no clone:** the packages are on PyPI.
+
+```bash
+python -m venv .venv && . .venv/bin/activate
+pip install kgspin
+kgspin-quickstart --allow-model-download
+```
+
+`kgspin-quickstart` runs the `discovery_deep` flow on four Wikipedia passages with the 2WikiMultiHopQA example bundle:
+CPU only, no LLM, no API key. The first run downloads the models (about 3.4 GB, once). The full demo below works from
+clones of the repositories.
 
 **Fastest way:** paste `extract-demo/PROMPT.md` into a coding agent. It needs an LLM provider key in your environment
 (in our runs its two LLM runs cost about USD 0.005 together). It sets everything up, runs two passages through both
@@ -31,11 +43,11 @@ pipelines twice, joins them on the entity they share, and fills a one-page dashb
 run, by hand:
 
 ```bash
-git clone https://github.com/kgspin/kgspin-core.git
-git clone https://github.com/kgspin/kgspin-errors.git
-git clone https://github.com/kgspin/kgspin-interface.git
-git clone https://github.com/kgspin/kgspin-blueprint.git
-git clone https://github.com/kgspin/kgspin-loom.git
+git clone --branch v0.3.1 https://github.com/kgspin/kgspin-core.git
+git clone --branch v0.1.1 https://github.com/kgspin/kgspin-errors.git
+git clone --branch v0.59.1 https://github.com/kgspin/kgspin-interface.git
+git clone --branch v0.2.0 https://github.com/kgspin/kgspin-blueprint.git
+git clone --branch v0.1.1 https://github.com/kgspin/kgspin-loom.git
 git clone https://github.com/kgspin/kgspin-examples.git
 cd kgspin-core && uv sync && cd ..
 cd kgspin-examples/extract-demo
@@ -83,11 +95,10 @@ a change is reviewed like any other change. A linter checks a bundle against the
 and the compiler runs its own checks and refuses a bundle it cannot compile, naming the field. The engine loads the
 compiled form, `bundle.json`; the same YAML and packs always compile to the same bytes.
 
-PyPI releases of these packages are being prepared. Until they are published, install from source: each README has a
-section on working from a clone.
-
-Once published, install `kgspin` (`pip install kgspin`, or `pip install "kgspin[loom]"` to join graphs): it brings in
-the engine, its shared types and errors, and the bundles. Install a single package only when you need just that part.
+The packages are on PyPI. Install `kgspin` (`pip install kgspin`, or `pip install "kgspin[loom]"` to join graphs): it
+brings in the engine, its shared types and errors, and the bundles. Install a single package only when you need just
+that part. You need Python 3.11 or newer, on macOS or Linux. To work from source, each README has a section on working
+from a clone.
 
 ## Results
 
