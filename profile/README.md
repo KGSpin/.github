@@ -43,10 +43,10 @@ pipelines twice, joins them on the entity they share, and fills a one-page dashb
 run, by hand:
 
 ```bash
-git clone --branch v0.3.1 https://github.com/kgspin/kgspin-core.git
+git clone --branch v0.3.2 https://github.com/kgspin/kgspin-core.git
 git clone --branch v0.1.1 https://github.com/kgspin/kgspin-errors.git
 git clone --branch v0.59.1 https://github.com/kgspin/kgspin-interface.git
-git clone --branch v0.2.0 https://github.com/kgspin/kgspin-blueprint.git
+git clone --branch v0.2.1 https://github.com/kgspin/kgspin-blueprint.git
 git clone --branch v0.1.1 https://github.com/kgspin/kgspin-loom.git
 git clone https://github.com/kgspin/kgspin-examples.git
 cd kgspin-core && uv sync && cd ..
