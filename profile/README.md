@@ -1,7 +1,8 @@
 # KGSpin
 
 KGSpin turns documents into knowledge graphs from a declared schema. It is for knowledge graphs you need to count,
-audit or rebuild: the same document gives the same graph, and every edge traces to its sentence.
+audit or rebuild: the same document gives the same graph, and every edge of the deterministic flows traces to its
+sentence.
 
 Its engine, kgspin-core, is a Python library, deterministic by default. You give it a document, a bundle and a flow;
 it returns the entities and relationships it admitted, plus a ledger.
@@ -148,6 +149,8 @@ the `SECURITY.md` in the affected repository.
 ## Licence and contact
 
 Copyright 2026 Pireno, LLC. Licensed under the Apache License, Version 2.0; see `LICENSE` and `NOTICE` in each
-repository. Model weights are not part of the distribution and are under their own licences.
+repository. The example passages the `kgspin` package ships are CC BY-SA 4.0 (their `NOTICE` names the source), so
+that package is `Apache-2.0 AND CC-BY-SA-4.0`. Model weights are not part of the distribution and are under their own
+licences.
 
 General questions: info@kgspin.pro. Security reports: security@kgspin.pro.
