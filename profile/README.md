@@ -35,8 +35,9 @@ kgspin-quickstart --allow-model-download
 ```
 
 `kgspin-quickstart` runs the `discovery_deep` flow on four Wikipedia passages with the 2WikiMultiHopQA example bundle:
-CPU only, no LLM, no API key. The first run downloads the models (about 3.4 GB, once). The full demo below works from
-clones of the repositories.
+CPU only, no LLM, no API key. The first run downloads the models (about 3.4 GB, once): the entity and relation models
+from Hugging Face, and spaCy's English model from spaCy's GitHub releases (it is not on PyPI), so the machine needs to
+reach both. The full demo below works from clones of the repositories.
 
 **Fastest way:** paste `extract-demo/PROMPT.md` into a coding agent. It needs an LLM provider key in your environment
 (in our runs its two LLM runs cost about USD 0.005 together). It sets everything up, runs two passages through both
@@ -62,8 +63,9 @@ $PY demo.py show-edge 8e19dba7cb                                          # 4. o
 
 What you will see:
 
-- `extract` runs the `discovery_deep` and `fan_out_deep` flows in parallel and writes one graph, `graph.json`, with
-  its sha256. Downloading the models (about 3.4 GB) takes extra time on the first run; after that a run takes
+- `extract` runs the `discovery_deep` and `fan_out_deep` flows in parallel and writes one graph, `graph.json`, and
+  prints a sha256 of the graph's contents (not of the file's bytes, so `shasum graph.json` gives a different number;
+  use `compare` to check two graphs). Downloading the models (about 3.4 GB) takes extra time on the first run; after that a run takes
   around a minute on an Apple M4 Pro, CPU only. The two runner processes use about 6.5 to 7 GB together.
 - `compare` prints `IDENTICAL: same passages, entities and edges` when your graph matches the saved one.
 - `score` prints precision, recall and F1, each labelled in-sample (training data). The passages come from the
